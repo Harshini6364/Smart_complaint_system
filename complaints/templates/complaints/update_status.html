@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>Update Status</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<h2>Update Complaint Status</h2>
+
+<p><strong>{{ complaint.title }}</strong></p>
+
+<form method="post">
+    {% csrf_token %}
+    <select name="status">
+        <option>Pending</option>
+        <option>In Progress</option>
+        <option>Resolved</option>
+    </select>
+    <br><br>
+    <button type="submit">Update</button>
+</form>
+<hr>
+<div class="footer">
+    Smart Complaint & Issue Tracking System<br>
+    Developed using Django
+</div>
+</body>
+</html>
